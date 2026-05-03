@@ -1,47 +1,42 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
-function MovieCard({ title, description, posterURL, rating }) {
+function MovieCard({ title, description, posterURL, rating, trailerURL }) {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <div
-      style={hovered ? { ...styles.card, ...styles.cardHover } : styles.card}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+    <Link
+      to={`/movie/${encodeURIComponent(title)}`}
+      state={{ title, description, posterURL, rating, trailerURL }}
+      style={{ textDecoration: "none" }}
     >
-      <img src={posterURL} alt={title} style={styles.image} />
-
-      <div style={styles.info}>
-        <h3 style={hovered ? { ...styles.title, ...styles.titleHover } : styles.title}>
-          {title}
-        </h3>
-        <p style={styles.description}>{description}</p>
-        <p style={styles.rating}>
-          {"★".repeat(rating)}{"☆".repeat(5 - rating)} &nbsp;
-          <span style={styles.ratingNumber}>{rating}/5</span>
-        </p>
+      <div
+        style={hovered ? { ...styles.card, ...styles.cardHover } : styles.card}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <img src={posterURL} alt={title} style={styles.image} />
+        <div style={styles.info}>
+          <h3 style={styles.title}>{title}</h3>
+          <p style={styles.description}>{description}</p>
+          <p style={styles.rating}>
+            {"★".repeat(rating)}{"☆".repeat(5 - rating)}
+          </p>
+        </div>
       </div>
-    </div>
+    </Link>
   );
 }
-
-MovieCard.defaultProps = {
-  title: "Unknown Title",
-  description: "No description available.",
-  rating: 0,
-};
 
 const styles = {
   card: {
     display: "flex",
     flexDirection: "row",
-    alignItems: "stretch",
     backgroundColor: "#1f1f1f",
     border: "1px solid #333",
-    borderRadius: "0",
     marginBottom: "16px",
     overflow: "hidden",
-    transition: "background-color 0.2s ease, border-color 0.2s ease",
+    transition: "border-color 0.2s ease, background-color 0.2s ease",
     cursor: "pointer",
   },
   cardHover: {
@@ -54,7 +49,6 @@ const styles = {
     height: "200px",
     objectFit: "cover",
     objectPosition: "top",
-    display: "block",
   },
   info: {
     padding: "20px 24px",
@@ -65,17 +59,13 @@ const styles = {
   },
   title: {
     color: "#f5c518",
-    fontSize: "20px",
+    fontSize: "22px",
     margin: 0,
     fontStyle: "italic",
     fontFamily: "Georgia, serif",
-    transition: "color 0.2s ease",
-  },
-  titleHover: {
-    color: "#ffffff",
   },
   description: {
-    color: "#aaaaaa",
+    color: "#aaa",
     fontSize: "14px",
     fontStyle: "italic",
     fontFamily: "Georgia, serif",
@@ -84,12 +74,8 @@ const styles = {
   },
   rating: {
     color: "#f5c518",
-    fontSize: "16px",
+    fontSize: "18px",
     margin: 0,
-  },
-  ratingNumber: {
-    color: "#888",
-    fontSize: "13px",
   },
 };
 

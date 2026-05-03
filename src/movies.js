@@ -1,26 +1,22 @@
 import invincible from "./assets/invincible.jpeg";
-import crime101 from "./assets/crime101.jpeg";
-import ballsup from "./assets/ballsup.jpeg";
 import boys from "./assets/boys.jpeg";
 
 const movies = [
   {
     title: "Invincible",
-    description: "A teenage superhero discovers his father is the most powerful villain on Earth.",
+    description:
+      "Mark Grayson is a normal teenager except for the fact that his father is the most powerful superhero on the planet. Shortly after his seventeenth birthday, Mark begins to develop powers of his own.",
     posterURL: invincible,
     rating: 5,
-  },
-  {
-    title: "Balls Up",
-    description: "A chaotic comedy where everything that can go wrong, does go wrong.",
-    posterURL: ballsup,
-    rating: 3,
+    trailerURL: "https://www.youtube.com/watch?v=-bfAVpuko5o",
   },
   {
     title: "The Boys",
-    description: "A group of vigilantes set out to take down corrupt superheroes who abuse their powers.",
+    description:
+      "In a world where superheroes abuse their powers, a group of vigilantes known as The Boys set out to take them down and expose the truth.",
     posterURL: boys,
     rating: 5,
+    trailerURL: "https://www.youtube.com/watch?v=M1bhOaLV4FU",
   },
 ];
 
